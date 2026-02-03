@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aqua Control | Sistema para Purificadoras</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0b1d26,#102a3c);
+    color:#e6f1f8;
+}
+
+header{
+    padding:90px 20px 60px;
+    text-align:center;
+}
+
+header h1{
+    font-size:3rem;
+    color:#4fc3f7;
+    margin-bottom:15px;
+}
+
+header p{
+    max-width:700px;
+    margin:auto;
+    font-size:1.2rem;
+    color:#bcd9ea;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px 80px;
+}
+
+/* HERO */
+.hero{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+    margin-bottom:80px;
+}
+
+.hero-text h2{
+    font-size:2.4rem;
+    color:#4fc3f7;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    font-size:1.1rem;
+    line-height:1.7;
+    margin-bottom:25px;
+    color:#d0e7f5;
+}
+
+.offer{
+    background:#102f44;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+    border-left:4px solid #26c6da;
+}
+
+.offer strong{
+    color:#26c6da;
+}
+
+.hero-media{
+    background:#102f44;
+    border-radius:20px;
+    padding:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,.5);
+}
+
+.hero-media iframe,
+.hero-media img{
+    width:100%;
+    height:260px;
+    border-radius:15px;
+    border:none;
+}
+
+/* FORM */
+.form-box{
+    background:#0f2533;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.6);
+}
+
+.form-box h3{
+    margin-bottom:10px;
+    color:#4fc3f7;
+}
+
+.form-box p{
+    font-size:.95rem;
+    margin-bottom:20px;
+    color:#bcd9ea;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input{
+    padding:14px;
+    border-radius:10px;
+    border:none;
+    font-size:1rem;
+}
+
+button{
+    padding:14px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#26c6da,#00acc1);
+    color:#002b36;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+/* THANK YOU */
+.thank-you{
+    display:none;
+    text-align:center;
+    padding:40px 20px;
+}
+
+.thank-you h3{
+    color:#26c6da;
+    margin-bottom:15px;
+}
+
+.thank-you p{
+    color:#d0e7f5;
+    font-size:1.05rem;
+}
+
+/* Contenido extra: visible solo después del registro */
+.content-after-register{
+    display:none;
+    animation:fadeInDown 0.6s ease;
+}
+
+.content-after-register.visible{
+    display:block;
+}
+
+@keyframes fadeInDown{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* FEATURES */
+.features{
+    text-align:center;
+}
+
+.features h2{
+    font-size:2.2rem;
+    color:#4fc3f7;
+    margin-bottom:40px;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:#102f44;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.feature h4{
+    color:#26c6da;
+    margin-bottom:10px;
+}
+
+/* Modal de pago */
+.payment-modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.75);
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    animation:fadeIn 0.3s ease;
+}
+.payment-modal.open{
+    display:flex;
+}
+@keyframes fadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+}
+.payment-modal-box{
+    background:linear-gradient(180deg,#0f2533,#102a3c);
+    border-radius:24px;
+    max-width:480px;
+    width:100%;
+    padding:32px;
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+    border:1px solid #1c4a63;
+    animation:slideUp 0.35s ease;
+}
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.payment-modal-box h3{
+    color:#4fc3f7;
+    margin-bottom:8px;
+    font-size:1.5rem;
+}
+.payment-modal-box .plan-price{
+    font-size:1.8rem;
+    color:#26c6da;
+    font-weight:700;
+    margin-bottom:24px;
+}
+.payment-modal-box p.subtitle{
+    color:#bcd9ea;
+    font-size:.95rem;
+    margin-bottom:20px;
+}
+.payment-options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.payment-option{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:16px 18px;
+    background:#102f44;
+    border:2px solid #1c4a63;
+    border-radius:14px;
+    color:#e6f1f8;
+    cursor:pointer;
+    transition:all .25s;
+    text-align:left;
+    font-size:1rem;
+}
+.payment-option:hover{
+    border-color:#26c6da;
+    background:#0f3548;
+}
+.payment-option .icon{
+    font-size:1.6rem;
+    width:44px;
+    text-align:center;
+}
+.payment-option .label{ font-weight:600; }
+.payment-option .desc{
+    display:block;
+    font-size:.85rem;
+    color:#9cc7dd;
+    font-weight:400;
+    margin-top:2px;
+}
+.payment-modal-close{
+    position:absolute;
+    top:16px;
+    right:16px;
+    width:40px;
+    height:40px;
+    border:none;
+    background:#102f44;
+    color:#bcd9ea;
+    font-size:1.4rem;
+    border-radius:50%;
+    cursor:pointer;
+    line-height:1;
+    transition:background .2s;
+}
+.payment-modal-close:hover{
+    background:#1c4a63;
+    color:#fff;
+}
+.payment-modal-box{ position:relative; }
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    color:#9cc7dd;
+    font-size:.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Aqua Control</h1>
+    <p>El sistema inteligente para controlar repartos, garrafones y clientes en purificadoras de agua</p>
+</header>
+
+<div class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-text">
+            <h2>Menos errores. Más control. Mejor negocio.</h2>
+
+            <p>
+                Aqua Control ayuda a purificadoras de agua a organizar repartidores,
+                pedidos y garrafones desde una sola plataforma fácil de usar.
+            </p>
+
+            <div class="offer">
+                🎁 <strong>Oferta:</strong> Acceso anticipado + demo gratuita del sistema
+            </div>
+
+            <!-- FORM -->
+            <div class="form-box" id="formBox">
+                <h3>Obtén acceso anticipado</h3>
+                <p>Déjanos tus datos básicos y recibe más información.</p>
+
+                <form id="leadForm">
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="email" placeholder="Tu correo" required>
+                    <button type="submit">Quiero conocer Aqua Control</button>
+                </form>
+            </div>
+
+            <!-- THANK YOU -->
+            <div class="thank-you" id="thankYou">
+                <h3>¡Gracias por tu interés! 💧</h3>
+                <p>
+                    Te enviaremos información, contenido exclusivo y una invitación
+                    para conocer Aqua Control más a fondo.
+                </p>
+                <p>
+                    <strong>Desliza hacia abajo</strong> para ver qué incluye Aqua Control y los planes disponibles.
+                </p>
+            </div>
+        </div>
+
+        <!-- VIDEO / IMAGE -->
+       <div class="hero-media">
+    <img src="Captura de pantalla 2026-01-29 192214.png" alt="Sistema Aqua Control" class="hero-image">
+</div>
+
+
+    </section>
+
+    <!-- ===== Contenido que se muestra después del registro ===== -->
+    <div class="content-after-register" id="contentAfterRegister">
+
+    <!-- ===== FUNCIONALIDADES DETALLADAS ===== -->
+<section class="features" style="margin-top:100px;">
+    <h2>¿Qué incluye Aqua Control?</h2>
+    <p style="max-width:750px;margin:0 auto 50px;color:#bcd9ea;">
+        Aqua Control es una plataforma diseñada específicamente para
+        purificadoras de agua que buscan orden, control y crecimiento. 
+        
+    </p>
+
+    <div class="features-grid">
+
+        <div class="feature">
+            <h4>🚚 Control de repartidores</h4>
+            <p>
+                Registra a cada repartidor, visualiza cuántos garrafones entrega,
+                rutas asignadas y desempeño diario.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h4>📦 Registro de garrafones</h4>
+            <p>
+                Lleva el control exacto de garrafones llenos, vacíos, entregados
+                y pendientes en tiempo real.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h4>📋 Gestión de pedidos</h4>
+            <p>
+                Administra pedidos por cliente, fecha y zona.
+                Evita errores y pedidos duplicados.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h4>📊 Reportes automáticos</h4>
+            <p>
+                Obtén reportes diarios, semanales o mensuales
+                para tomar mejores decisiones.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h4>👥 Base de clientes</h4>
+            <p>
+                Guarda información básica de tus clientes y su historial
+                de pedidos sin complicaciones.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h4>🔒 Acceso seguro</h4>
+            <p>
+                Sistema con usuarios y permisos para proteger
+                la información de tu negocio.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <h2>¿Qué podrás hacer con Aqua Control?</h2>
+
+        <div class="features-grid">
+            <div class="feature">
+                <h4>🚚 Repartidores</h4>
+                <p>Control de entregas por repartidor.</p>
+            </div>
+
+            <div class="feature">
+                <h4>💧 Garrafones</h4>
+                <p>Seguimiento claro de entradas y salidas.</p>
+            </div>
+
+            <div class="feature">
+                <h4>📋 Pedidos</h4>
+                <p>Registro diario sin errores.</p>
+            </div>
+
+            <div class="feature">
+                <h4>📊 Reportes</h4>
+                <p>Información clara para decisiones rápidas.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+<!-- Precios de la pagina-->
+
+<!-- PRICING -->
+<section class="features" style="margin-top:120px;">
+    <h2>Planes de Aqua Control</h2>
+    <p style="max-width:700px;margin:0 auto 50px;color:#bcd9ea;">
+        Elige el plan que mejor se adapte a tu purificadora.
+        Sin contratos forzosos, cancela cuando quieras.
+       
+    </p>
+     <p style="max-width:700px;margin:0 auto 50px;color:#bcd9ea;">
+    
+        "APROVECHA AHORA Y DE DAMOS UN 30% DE DESCUENTO CON TU COMPRA"
+    </p>
+
+    <div class="features-grid">
+
+        <!-- PLAN 1 -->
+        <div class="feature" style="border:2px solid #102f44;">
+            <h4 style="font-size:1.4rem;">💧 Plan Mensual</h4>
+            <p style="font-size:2.2rem;color:#26c6da;font-weight:700;margin:15px 0;">
+                $200 MXN
+            </p>
+            <p style="opacity:.9;">por mes</p>
+            <hr style="margin:20px 0;border:1px solid #1c4a63;">
+            <p>✔ Control de repartidores</p>
+            <p>✔ Registro de garrafones</p>
+            <p>✔ Gestión de pedidos</p>
+            <p>✔ Soporte básico</p>
+
+            <button type="button" class="btn btn-plan" style="margin-top:25px;padding:12px 24px;border:none;border-radius:50px;background:linear-gradient(135deg,#26c6da,#00acc1);color:#002b36;font-weight:600;cursor:pointer;" data-plan="Plan Mensual" data-price="200">
+                Elegir plan
+            </button>
+        </div>
+
+        <!-- PLAN 2 -->
+        <div class="feature" style="border:2px solid #26c6da;transform:scale(1.05);">
+            <h4 style="font-size:1.4rem;">🚀 Plan 5 Meses</h4>
+            <p style="font-size:2.2rem;color:#26c6da;font-weight:700;margin:15px 0;">
+                $500 MXN
+            </p>
+            <p style="opacity:.9;">pago único</p>
+            <hr style="margin:20px 0;border:1px solid #1c4a63;">
+            <p>✔ Todo lo del plan mensual</p>
+            <p>✔ Reportes avanzados</p>
+            <p>✔ Historial completo</p>
+            <p>✔ Soporte prioritario</p>
+
+            <button type="button" class="btn btn-plan" style="margin-top:25px;padding:12px 24px;border:none;border-radius:50px;background:linear-gradient(135deg,#26c6da,#00acc1);color:#002b36;font-weight:600;cursor:pointer;" data-plan="Plan 5 Meses" data-price="500">
+                ⭐ Más elegido
+            </button>
+        </div>
+
+        <!-- PLAN 3 -->
+        <div class="feature" style="border:2px solid #102f44;">
+            <h4 style="font-size:1.4rem;">🏆 Plan Anual</h4>
+            <p style="font-size:2.2rem;color:#26c6da;font-weight:700;margin:15px 0;">
+                $1,000 MXN
+            </p>
+            <p style="opacity:.9;">por todo el año</p>
+            <hr style="margin:20px 0;border:1px solid #1c4a63;">
+            <p>✔ Todas las funciones</p>
+            <p>✔ Actualizaciones incluidas</p>
+            <p>✔ Soporte premium</p>
+            <p>✔ Prioridad en nuevas funciones</p>
+
+            <button type="button" class="btn btn-plan" style="margin-top:25px;padding:12px 24px;border:none;border-radius:50px;background:linear-gradient(135deg,#26c6da,#00acc1);color:#002b36;font-weight:600;cursor:pointer;" data-plan="Plan Anual" data-price="1000">
+                Mejor valor
+            </button>
+        </div>
+
+    </div>
+</section>
+
+    </div>
+    <!-- fin content-after-register -->
+
+<!-- Modal de opciones de pago -->
+<div class="payment-modal" id="paymentModal">
+    <div class="payment-modal-box">
+        <button type="button" class="payment-modal-close" id="paymentModalClose" aria-label="Cerrar">×</button>
+        <h3 id="paymentPlanName">Plan</h3>
+        <p class="plan-price" id="paymentPlanPrice">$0 MXN</p>
+        <p class="subtitle">Elige cómo quieres pagar:</p>
+        <div class="payment-options">
+            <button type="button" class="payment-option" data-method="card">
+                <span class="icon">💳</span>
+                <span><span class="label">Tarjeta de crédito o débito</span><span class="desc">Visa, Mastercard, etc.</span></span>
+            </button>
+            <button type="button" class="payment-option" data-method="transfer">
+                <span class="icon">🏦</span>
+                <span><span class="label">Transferencia bancaria</span><span class="desc">SPEI / depósito</span></span>
+            </button>
+            <button type="button" class="payment-option" data-method="oxxo">
+                <span class="icon">🏪</span>
+                <span><span class="label">OXXO / tienda</span><span class="desc">Efectivo en OXXO u otras tiendas</span></span>
+            </button>
+            <button type="button" class="payment-option" data-method="paypal">
+                <span class="icon">🅿️</span>
+                <span><span class="label">PayPal</span><span class="desc">Paga con tu cuenta PayPal</span></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Aqua Control © 2026 — Sistema para purificadoras de agua
+</footer>
+
+<script>
+document.getElementById("leadForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("thankYou").style.display = "block";
+    var extra = document.getElementById("contentAfterRegister");
+    if (extra) {
+        extra.classList.add("visible");
+        setTimeout(function(){
+            extra.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 400);
+    }
+});
+
+// Modal de pago: abrir al elegir un plan
+var paymentModal = document.getElementById("paymentModal");
+var paymentPlanName = document.getElementById("paymentPlanName");
+var paymentPlanPrice = document.getElementById("paymentPlanPrice");
+
+document.querySelectorAll(".btn-plan").forEach(function(btn){
+    btn.addEventListener("click", function(){
+        var plan = this.getAttribute("data-plan");
+        var price = this.getAttribute("data-price");
+        paymentPlanName.textContent = plan;
+        paymentPlanPrice.textContent = "$" + price + " MXN";
+        paymentModal.classList.add("open");
+    });
+});
+
+document.getElementById("paymentModalClose").addEventListener("click", function(){
+    paymentModal.classList.remove("open");
+});
+paymentModal.addEventListener("click", function(e){
+    if (e.target === paymentModal) paymentModal.classList.remove("open");
+});
+
+// Al elegir método de pago (aquí puedes enlazar a tu pasarela o mostrar datos)
+document.querySelectorAll(".payment-option").forEach(function(btn){
+    btn.addEventListener("click", function(){
+        var method = this.getAttribute("data-method");
+        var plan = paymentPlanName.textContent;
+        var price = paymentPlanPrice.textContent;
+        // Por ahora mostramos un mensaje; después puedes redirigir a Stripe, Conekta, etc.
+        alert("Has elegido: " + plan + " (" + price + ") con " +
+            (method === "card" ? "Tarjeta" :
+             method === "transfer" ? "Transferencia bancaria" :
+             method === "oxxo" ? "OXXO" : "PayPal") +
+            ".\n\nPróximamente te redirigiremos al pago seguro.");
+        paymentModal.classList.remove("open");
+    });
+});
+</script>
+
+</body>
+</html>
